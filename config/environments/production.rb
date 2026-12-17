@@ -64,10 +64,7 @@ end
   config.log_tags = [ :request_id ]
   config.action_mailer.smtp_settings = {
     :address        => Decidim::Env.new("SMTP_ADDRESS").to_s,
-    :port           => Decidim::Env.new("SMTP_PORT", 587).to_i,
-    :authentication => Decidim::Env.new("SMTP_AUTHENTICATION", "plain").to_s,
-    :user_name      => Decidim::Env.new("SMTP_USERNAME").to_s,
-    :password       => Decidim::Env.new("SMTP_PASSWORD").to_s,
+    :port           => Decidim::Env.new("SMTP_PORT", 25).to_i,
     :domain         => Decidim::Env.new("SMTP_DOMAIN").to_s,
     :enable_starttls_auto => Decidim::Env.new("SMTP_STARTTLS_AUTO", true).present?,
     :openssl_verify_mode => 'none'
